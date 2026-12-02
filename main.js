@@ -57,7 +57,7 @@
     const current = session; session = null; dispose(current);
     viz.stop(); inStudio = false;
     home.hidden = false; studio.hidden = true; document.body.classList.remove('in-studio');
-    $('start-btn').disabled = false; $('start-btn').textContent = '用摄像头创作 ↗'; $('cancel-btn').hidden = true;
+    $('start-btn').disabled = false; $('start-btn').textContent = 'Create with camera ↗'; $('cancel-btn').hidden = true;
     status(message); startPreview();
     if (focus) $('demo-btn').focus({ preventScroll: true });
   }
@@ -66,11 +66,11 @@
     cancelAnimationFrame(previewFrame); viz.stop(); viz.setBounds(null); viz.setPaused(false);
     inStudio = true; home.hidden = true; studio.hidden = false; document.body.classList.add('in-studio');
     status(''); $('cancel-btn').hidden = true; $('start-btn').disabled = false;
-    $('mode-label').textContent = mode === 'demo' ? '演示 · 程序生成轨迹' : '实时 · 摄像头动作';
-    $('studio-hint').textContent = mode === 'demo' ? '这是程序生成的轨迹。试试暂停，保存一幅画。' : '让双手进入画面，舒展双臂。识别效果取决于光线与遮挡。';
-    $('pause-btn').textContent = '暂停'; $('pause-btn').setAttribute('aria-pressed', 'false');
+    $('mode-label').textContent = mode === 'demo' ? 'Demo · Generated motion' : 'Live · Camera input';
+    $('studio-hint').textContent = mode === 'demo' ? 'These trails are generated. Pause to save a moment of motion.' : 'Keep both hands in view. Good lighting and a clear view help tracking.';
+    $('pause-btn').textContent = 'Pause'; $('pause-btn').setAttribute('aria-pressed', 'false');
     $('info-speed').textContent = '—'; $('info-tremor').textContent = '—'; $('toast').textContent = '';
-    $('tracking-status').textContent = mode === 'demo' ? '自动演示中' : '寻找身体关键点…';
+    $('tracking-status').textContent = mode === 'demo' ? 'Demo in motion' : 'Looking for body landmarks…';
     viz.start(); $('pause-btn').focus({ preventScroll: true });
   }
 
@@ -79,8 +79,8 @@
     if (!loader) {
       loader = new Promise((resolve, reject) => {
         const script = document.createElement('script'); script.src = POSE_BASE + 'pose.js'; script.crossOrigin = 'anonymous';
-        script.onload = () => typeof window.Pose === 'function' ? resolve() : reject(new Error('姿态识别脚本未能初始化。'));
-        script.onerror = () => { script.remove(); reject(new Error('模型脚本下载失败，请检查网络，或先看演示。')); };
+        script.onload = () => typeof window.Pose === 'function' ? resolve() : reject(new Error('The pose script could not initialize.'));
+        script.onerror = () => { script.remove(); reject(new Error('Model script download failed. Check your connection or explore the demo.')); };
         document.head.append(script);
       }).catch(error => { loader = null; throw error; });
     }
@@ -88,39 +88,39 @@
   }
 
   function updateInfo(count) {
-    $('tracking-status').textContent = count ? `正在跟踪 ${count} 个绘画关键点` : '未检测到可靠动作，请调整站位或光线。';
-    $('info-speed').textContent = count ? (viz.speed < 0.1 ? '舒缓' : viz.speed < 0.5 ? '流动' : '舒展') : '—';
+    $('tracking-status').textContent = count ? `Tracking ${count} drawing landmarks` : 'No reliable movement detected. Adjust your position or lighting.';
+    $('info-speed').textContent = count ? (viz.speed < 0.1 ? 'Gentle' : viz.speed < 0.5 ? 'Flowing' : 'Energetic') : '—';
     $('info-tremor').textContent = viz.tremorInfo.intensity > 0 ? `${viz.tremorInfo.freq.toFixed(1)} Hz` : '—';
   }
 
   function describeError(error) {
     const messages = {
-      NotAllowedError: '摄像头权限未开启。可在浏览器中允许访问，或点击「先看演示」。',
-      NotFoundError: '没有找到摄像头，仍可点击「先看演示」体验光绘。',
-      NotReadableError: '摄像头可能被其他应用占用，请关闭占用后重试。',
-      SecurityError: '请通过 localhost 或 HTTPS 打开网页，再使用摄像头。',
+      NotAllowedError: 'Camera permission is off. Allow access in your browser, or explore the demo.',
+      NotFoundError: 'No camera was found. You can still explore the demo.',
+      NotReadableError: 'Your camera may be in use by another app. Close it there and try again.',
+      SecurityError: 'Open this page on localhost or HTTPS to use the camera.',
     };
-    return messages[error.name] || error.message || '启动失败，请重试，或先看演示。';
+    return messages[error.name] || error.message || 'Could not start. Please try again or explore the demo.';
   }
 
   async function startCamera() {
     if (session) return;
     const current = { mode: 'camera', cancelled: false, frame: null, model: null, stream: null, pending: null };
     session = current;
-    $('start-btn').disabled = true; $('start-btn').textContent = '正在准备…'; $('cancel-btn').hidden = false;
-    status('请允许摄像头访问；也可以随时取消，先看演示。');
+    $('start-btn').disabled = true; $('start-btn').textContent = 'Getting ready…'; $('cancel-btn').hidden = false;
+    status('Please allow camera access. You can cancel anytime and explore the demo.');
     const active = () => session === current && !current.cancelled;
     try {
       if (!window.isSecureContext) throw Object.assign(new Error(), { name: 'SecurityError' });
-      if (!navigator.mediaDevices?.getUserMedia) throw new Error('当前浏览器不支持摄像头，请尝试 Chrome 或 Edge，或先看演示。');
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser does not support camera access. Try Chrome or Edge, or explore the demo.');
       await timeout((async () => {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false });
         if (!active()) { stream.getTracks().forEach(track => track.stop()); return; }
         current.stream = stream; video.srcObject = stream;
-        stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => { if (active()) leave('摄像头已断开。请重新连接，或先看演示。'); }));
+        stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => { if (active()) leave('The camera disconnected. Reconnect it or explore the demo.'); }));
         await video.play();
         if (!active()) return;
-        status('正在下载并初始化姿态模型，首次加载可能需要一些时间…');
+        status('Downloading and initializing the pose model. The first load may take a moment…');
         await loadPose();
         if (!active()) return;
         const model = new window.Pose({ locateFile: file => POSE_BASE + file });
@@ -136,11 +136,11 @@
             if (!viz.paused && !document.hidden && video.readyState >= 2) {
               current.pending = model.send({ image: video }); await current.pending;
             }
-          } catch (error) { if (active()) leave(`动作识别中断：${describeError(error)}`); return; }
+          } catch (error) { if (active()) leave(`Motion tracking stopped: ${describeError(error)}`); return; }
           if (active()) current.frame = requestAnimationFrame(frame);
         };
         current.frame = requestAnimationFrame(frame);
-      })(), 45000, '等待摄像头或模型超时。请检查权限和网络，或先看演示。');
+      })(), 45000, 'Camera or model loading timed out. Check your permissions and connection, or explore the demo.');
     } catch (error) { if (active()) leave(describeError(error)); }
   }
 
@@ -164,22 +164,22 @@
 
   function pause() {
     viz.setPaused(!viz.paused);
-    $('pause-btn').textContent = viz.paused ? '继续' : '暂停';
+    $('pause-btn').textContent = viz.paused ? 'Resume' : 'Pause';
     $('pause-btn').setAttribute('aria-pressed', String(viz.paused));
-    $('tracking-status').textContent = viz.paused ? '画面已暂停' : session?.mode === 'demo' ? '自动演示中' : '寻找身体关键点…';
+    $('tracking-status').textContent = viz.paused ? 'Canvas paused' : session?.mode === 'demo' ? 'Demo in motion' : 'Looking for body landmarks…';
   }
   async function save() {
     $('save-btn').disabled = true;
-    try { await viz.save(); toast('画作已生成，请在浏览器下载中查看。'); }
+    try { await viz.save(); toast('Artwork generated. Check your browser downloads.'); }
     catch (error) { toast(error.message); }
     finally { $('save-btn').disabled = false; }
   }
   $('start-btn').addEventListener('click', startCamera);
   $('demo-btn').addEventListener('click', startDemo);
-  $('cancel-btn').addEventListener('click', () => leave('已取消。可以随时重试或先看演示。'));
+  $('cancel-btn').addEventListener('click', () => leave('Cancelled. You can try again anytime or explore the demo.'));
   $('stop-btn').addEventListener('click', () => leave());
   $('pause-btn').addEventListener('click', pause);
-  $('clear-btn').addEventListener('click', () => { viz.clear(); $('info-speed').textContent = '—'; $('info-tremor').textContent = '—'; toast('画面已清空'); });
+  $('clear-btn').addEventListener('click', () => { viz.clear(); $('info-speed').textContent = '—'; $('info-tremor').textContent = '—'; toast('Canvas cleared'); });
   $('save-btn').addEventListener('click', save);
   document.addEventListener('keydown', event => {
     if (!inStudio || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
