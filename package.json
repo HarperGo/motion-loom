@@ -1,10 +1,12 @@
 {
-  "name": "bodymovement",
-  "version": "1.0.0",
+  "name": "motion-loom",
+  "version": "1.1.0",
   "private": true,
-  "description": "Tibetan-inspired movement-to-art experiment with MediaPipe Pose and Canvas 2D",
+  "description": "Weave movement into light. A Tibetan-inspired motion-to-art experiment with MediaPipe Pose and Canvas 2D.",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "check": "node --check main.js && node --check visualizer.js && node --check tibetan-config.js && node --check demo.js",
