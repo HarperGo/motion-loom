@@ -1,6 +1,6 @@
 /** Tibetan-inspired visual palette; heuristics are artistic controls, not dance assessment. */
 const TIBETAN_CONFIG = {
-  name: '藏族舞',
+  name: 'Tibetan dance',
   palette: { gold: '#d4a843', vermilion: '#c43838', azurite: '#2a5a6e', malachite: '#3a6e3a', lampblack: '#10100e', ivory: '#e8d5a8' },
   speedToColor(speed) {
     const t = Math.max(0, Math.min(speed / 0.8, 1));
