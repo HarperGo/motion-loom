@@ -4,6 +4,10 @@
 
 MediaPipe Pose · Canvas 2D · Vanilla JavaScript · MIT
 
+[在线体验](https://harpergo.github.io/BodyMovement/) · [项目仓库](https://github.com/HarperGo/BodyMovement)
+
+[![Check](https://github.com/HarperGo/BodyMovement/actions/workflows/check.yml/badge.svg)](https://github.com/HarperGo/BodyMovement/actions/workflows/check.yml)
+
 ![BodyMovement 首页，程序轨迹预览](docs/home.jpg)
 
 <details><summary>创作空间预览</summary>
@@ -22,7 +26,7 @@ MediaPipe Pose · Canvas 2D · Vanilla JavaScript · MIT
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 **http://localhost:8000**。推荐使用较新的 Chrome 或 Edge；移动端提供响应式布局，实际摄像头支持取决于浏览器。
+打开 [localhost:8000](http://localhost:8000)。推荐使用较新的 Chrome 或 Edge；移动端提供响应式布局，实际摄像头支持取决于浏览器。
 
 - **先看演示**：离线可用，首次打开也不下载姿态模型。
 - **用摄像头创作**：允许摄像头访问，保持双手进入画面；膝部进入画面后才有节律反馈。首次加载模型需要网络。
@@ -92,7 +96,7 @@ npm test
 
 这是纯静态项目。上传到 GitHub 后，在仓库 **Settings → Pages → Build and deployment** 中选择 **Deploy from a branch**，设置分支为 `main`、目录为 `/ (root)`，保存即可。项目使用相对资源路径，可部署到项目子路径。
 
-详细发布步骤见 [docs/PUBLISH.md](docs/PUBLISH.md)。发布完成后，可将仓库 URL 与 Pages URL 加到简历和 README；当前文档不填写尚未创建的地址。
+详细发布步骤见 [docs/PUBLISH.md](docs/PUBLISH.md)。当前公开部署为 [harpergo.github.io/BodyMovement](https://harpergo.github.io/BodyMovement/)。
 
 ## 文件结构
 
