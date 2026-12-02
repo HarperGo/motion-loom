@@ -1,118 +1,135 @@
-# BodyMovement · 以身体为笔
+# Motion Loom
 
-**将身体动作变成唐卡矿物色与曼陀罗光绘的浏览器交互作品。**
+**Weave movement into light.**
 
-MediaPipe Pose · Canvas 2D · Vanilla JavaScript · MIT
+A browser-based art experiment that turns body movement into Thangka-inspired light paintings. Hand and head trajectories become brushstrokes, unfolding into sixfold mandala patterns in gold and vermilion.
 
-[在线体验](https://harpergo.github.io/BodyMovement/) · [项目仓库](https://github.com/HarperGo/BodyMovement)
+[Explore the live demo](https://harpergo.github.io/motion-loom/) · [Source code](https://github.com/HarperGo/motion-loom)
 
-[![Check](https://github.com/HarperGo/BodyMovement/actions/workflows/check.yml/badge.svg)](https://github.com/HarperGo/BodyMovement/actions/workflows/check.yml)
+[![Check](https://github.com/HarperGo/motion-loom/actions/workflows/check.yml/badge.svg)](https://github.com/HarperGo/motion-loom/actions/workflows/check.yml)
 
-![BodyMovement 首页，程序轨迹预览](docs/home.jpg)
+![Motion Loom homepage with a procedurally generated motion preview](docs/home.jpg)
 
-<details><summary>创作空间预览</summary>
+<details>
+<summary>Inside the studio</summary>
 
-![程序轨迹演示](docs/studio.jpg)
+![The light painting studio, showing generated demo trajectories](docs/studio.jpg)
 
 </details>
 
-打开首页即可看到程序轨迹预览。点击「先看演示」无需摄像头；点击「用摄像头创作」，则用真实的双手与头部动作创作。演示轨迹由数学函数生成，不是真人录制或识别效果评测。
+## Try it
 
-## 运行
+Choose **Explore the demo** to see the artwork without a camera, or **Create with camera** to paint with your own gestures. The demo uses mathematical trajectories; it is not a recording of a dancer or a benchmark of pose estimation.
 
-无需安装依赖或构建。需要 Python 3：
+- **Movement becomes a brushstroke.** Gentle motion draws fine gold lines; faster gestures bring thicker vermilion strokes.
+- **Patterns emerge as you move.** Your hands and head create six rotated copies around a shared center.
+- **Keep a moment.** Pause the canvas, start fresh, or download the current composition as a PNG.
+
+## Run locally
+
+No build step or dependency installation is required. With Python 3 installed, run:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-打开 [localhost:8000](http://localhost:8000)。推荐使用较新的 Chrome 或 Edge；移动端提供响应式布局，实际摄像头支持取决于浏览器。
+Open [localhost:8000](http://localhost:8000) in a recent Chrome or Edge browser. The layout adapts to mobile screens; camera support depends on the browser and device.
 
-- **先看演示**：离线可用，首次打开也不下载姿态模型。
-- **用摄像头创作**：允许摄像头访问，保持双手进入画面；膝部进入画面后才有节律反馈。首次加载模型需要网络。
-- **暂停 / 继续**：冻结画面后可保存或清空。
-- **保存画作**：下载不透明背景 PNG，只包含生成艺术，不包含摄像头画面或界面按钮。
-- **结束创作**：停止摄像头与推理、释放模型、返回首页。
-- **Escape**：结束创作。焦点不在按钮或输入控件上时，Space 可暂停，S 可保存。
+The demo works offline, including on a first visit to a locally served copy. Camera mode requires localhost or HTTPS and an internet connection for the initial model download. Opening the HTML file directly is not the recommended setup.
 
-摄像头模式应通过 localhost 或 HTTPS 运行。直接打开 HTML 文件的兼容性因浏览器而异，不作为推荐运行方式。
+## Studio controls
 
-## 从动作到画面
+| Control | Action |
+| --- | --- |
+| Create with camera | Request video access and load the pose model. Keep both hands in view; knees must be visible for rhythm feedback. |
+| Explore the demo | Enter the studio with generated motion. No camera or model download is needed. |
+| Pause / Resume | Freeze or continue the composition. |
+| Clear canvas | Remove the artwork and reset tracking history. |
+| Save artwork | Download an opaque PNG of the artwork, without the camera image or interface. |
+| End session | Stop camera capture and inference, release resources, and return home. |
+
+**Keyboard:** Escape ends the session. When focus is outside buttons or form controls, Space toggles pause and S saves the artwork.
+
+## How it works
 
 ```text
-摄像头（本机处理）           程序演示（无需摄像头）
-        │                            │
-MediaPipe Pose：33 个关键点      参数化轨迹：模拟关键点
-        └─────────────┬──────────────┘
-              可见性与连续性过滤
-                     │
-     双手 / 鼻部轨迹 → 速度 → 色彩、线宽
-     膝部纵向变化 → 节律启发式 → 画面反馈
-                     │
-             Canvas 2D · 六向对称
-                     │
-                  PNG 导出
+Camera input (on-device)          Camera-free demo
+          |                             |
+MediaPipe Pose: 33 landmarks      Parametric trajectories
+          +--------------+--------------+
+                 Visibility and continuity checks
+                         |
+       Hand / head trails --> speed --> color and width
+       Knee Y-coordinates --> rhythm heuristic --> visual feedback
+                         |
+                 Canvas 2D / sixfold symmetry
+                         |
+                      PNG export
 ```
 
-| 设计 | 实现 |
+The project uses vanilla JavaScript, HTML, CSS, Canvas 2D, and the pretrained MediaPipe Pose model. There is no backend.
+
+| Component | Implementation |
 | --- | --- |
-| 唐卡风格色彩 | 金、朱砂红与深色背景；速度越快，笔触越红、越粗 |
-| 曼陀罗结构 | 双手与头部轨迹围绕画面中心生成六个旋转副本 |
-| 姿态连续性 | 按点过滤低可见性、非有限值、画面外坐标；遮挡、跳变或间隔过大后另起笔 |
-| 有界渲染 | 每条轨迹最多 220 个点，按实际经过时间衰减，设备像素比上限为 2 |
-| 摄像头生命周期 | 单一视频流；取消、失败、超时、断开或离开页面时释放轨道；旧会话结果隔离；等待在途推理结束后关闭模型 |
-| 导出 | Canvas Blob → PNG，避免把视频内容混入作品 |
+| Visual palette | Thangka-inspired gold, vermilion, and a dark background; speed controls color, width, and opacity. |
+| Symmetry | Six rotational copies of the hand and head trails. |
+| Tracking continuity | Per-landmark visibility checks; invalid coordinates, long gaps, and implausible jumps start a new stroke. |
+| Bounded rendering | Up to 220 points per trail, time-based fading, and a device pixel ratio capped at 2. |
+| Camera lifecycle | A single video stream, cancellable initialization, timeouts, disconnection handling, and stale-session isolation. In-flight inference settles before the model is closed. |
+| Artwork export | Canvas to Blob to PNG; video frames are never composited into the export. |
 
-核心参数位于 `tibetan-config.js`，可以调整色谱、对称份数、轨迹长度、可见性阈值与膝部节律范围。
+Adjust the palette, symmetry, trail length, visibility threshold, and rhythm parameters in `tibetan-config.js`.
 
-## 范围与限制
+## Scope and limitations
 
-这是一个**舞蹈启发的交互艺术项目**。它调用预训练姿态模型，没有训练自己的模型，也不提供舞种分类、动作评分、物理重心测量或运动健康建议。
+Motion Loom is a **dance-inspired interactive artwork**. It uses a pretrained pose model; it does not train a new model, classify dance styles, score technique, or measure physical center of mass.
 
-膝部节律只使用左右膝盖纵向坐标的窗口统计、带滞回的零交叉与采样率检查，作为视觉控制信号。镜头移动、遮挡及其他动作均可能影响结果；4–12 Hz 是实验参数范围，尚无真实舞者数据集上的准确率验证。当前不包含敦煌舞、音频映射或视频录制。
+Knee rhythm is an artistic control signal derived from a time window of knee Y-coordinates, hysteretic zero-crossing counts, and sample-rate checks. Camera movement, occlusion, and unrelated motion can affect it. The 4–12 Hz range is an experimental parameter setting, not a validated description of Tibetan dance. No accuracy claim is made against a real-dancer dataset.
 
-## 隐私与外部依赖
+The project currently has one Tibetan-inspired visual mode. It does not include Dunhuang dance, audio mapping, or video recording.
 
-演示与绘画逻辑在本机运行，无账号、后端、数据统计或上传接口。摄像头模式仅请求视频，不请求麦克风。
+## Privacy and dependencies
 
-仅在点击摄像头入口后，从 jsDelivr 下载固定版本 `@mediapipe/pose@0.5.1675469404` 的脚本、模型和 WASM。请求会连接该 CDN；应用不会将视频帧或关键点发送到服务器。网站离线可演示，摄像头模式的首次模型加载需要联网。
+Drawing and pose inference run on your device. The app has no accounts, analytics, backend, or upload endpoint. Camera mode requests video only, with no microphone access.
 
-依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Only after you choose **Create with camera** does the app fetch the pinned `@mediapipe/pose@0.5.1675469404` script, model assets, and WASM from jsDelivr. These downloads connect to the CDN; the app does not send video frames or landmarks to a server. The camera-free demo has no external runtime dependencies.
 
-## 测试
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream attribution and licensing.
 
-测试需要 Node.js 20+，不需要 `npm install`：
+## Development and checks
+
+Tests require Node.js 20 or later. No `npm install` is needed:
 
 ```bash
 npm run check
 npm test
 ```
 
-21 项自动化检查覆盖姿态时间计算、遮挡恢复、轨迹上限、信号节律、帧率无关衰减，以及摄像头取消、拒绝、超时、推理中停止、旧会话隔离与资源释放。生命周期测试使用模拟摄像头和模型，不代表真人识别准确率。GitHub Actions 自动执行语法检查与测试。
+The 21 regression tests cover pose-time speed, occlusion recovery, bounded trails, synthetic rhythm signals, frame-rate-independent fading, and camera cancellation, denial, timeout, disconnection, and cleanup during inference. Camera lifecycle tests use simulated streams and a simulated SDK; they do not measure real-world tracking accuracy.
 
-浏览器验收状态见 [docs/VALIDATION.md](docs/VALIDATION.md)。
+GitHub Actions runs syntax checks and the test suite. Browser validation and its limits are recorded in [docs/VALIDATION.md](docs/VALIDATION.md).
 
-## 发布到 GitHub Pages
+## Deployment
 
-这是纯静态项目。上传到 GitHub 后，在仓库 **Settings → Pages → Build and deployment** 中选择 **Deploy from a branch**，设置分支为 `main`、目录为 `/ (root)`，保存即可。项目使用相对资源路径，可部署到项目子路径。
+Motion Loom is a static site with relative asset paths, so it can be hosted under a project subpath. For GitHub Pages, select **Settings → Pages → Deploy from a branch**, then choose `main` and `/ (root)`.
 
-详细发布步骤见 [docs/PUBLISH.md](docs/PUBLISH.md)。当前公开部署为 [harpergo.github.io/BodyMovement](https://harpergo.github.io/BodyMovement/)。
+The published site is [harpergo.github.io/motion-loom](https://harpergo.github.io/motion-loom/). See [docs/PUBLISH.md](docs/PUBLISH.md) for instructions on publishing your own copy.
 
-## 文件结构
+## Project layout
 
 ```text
-index.html                 首页与创作空间
-style.css                  桌面 / 手机布局
-main.js                    UI、动态模型加载、摄像头会话与演示调度
-visualizer.js              输入过滤、特征映射、绘制与 PNG 导出
-tibetan-config.js          可调整的艺术与追踪参数
-demo.js                    独立的程序演示输入
-favicon.svg                原创矢量图标
-tests/                     无外部依赖的回归测试
-docs/                      预览图、验证记录与发布说明
-.github/workflows/check.yml  自动检查
+index.html                  Homepage and studio markup
+style.css                   Desktop and mobile layouts
+main.js                     UI, model loading, camera sessions, and demo scheduling
+visualizer.js               Input filtering, feature mapping, drawing, and PNG export
+tibetan-config.js           Visual and tracking parameters
+demo.js                     Procedural demo input
+favicon.svg                 Original vector icon
+tests/                      Dependency-free regression tests
+docs/                       Screenshots, validation notes, and publishing guide
+.github/workflows/check.yml Continuous checks
 ```
 
 ## License
 
-原创代码以 [MIT License](LICENSE) 开源。MediaPipe 的许可证归其上游项目所有。
+Original code is available under the [MIT License](LICENSE). MediaPipe retains its upstream license and attribution.
