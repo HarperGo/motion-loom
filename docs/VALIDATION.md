@@ -14,10 +14,17 @@
 - Actual PNG downloaded from the demo; interface and camera image are excluded.
 - No console errors observed during the demo checks.
 
+## Published deployment
+
+- Repository: https://github.com/HarperGo/BodyMovement
+- Live site: https://harpergo.github.io/BodyMovement/
+- GitHub Actions Check succeeded: https://github.com/HarperGo/BodyMovement/actions/runs/46827019069
+- Initial Pages build and deployment succeeded: https://github.com/HarperGo/BodyMovement/actions/runs/46827429493
+- Opened the deployed HTTPS site and verified the homepage, demo entry and pause behavior; no console errors observed.
+
 ## Not yet verified
 
 - Real camera inference on a person, model download under varied networks and real-world accuracy of knee rhythm heuristics.
 - Browser/platform compatibility beyond this local browser session.
-- Remote GitHub Actions execution and GitHub Pages deployment. These require an authenticated GitHub account and a published repository.
 
 The preview screenshot is a procedural input demo. Automated camera tests use a simulated stream and SDK, not actual webcam frames. No measured FPS, inference latency, accuracy, users, GitHub stars or production usage claims are made.
