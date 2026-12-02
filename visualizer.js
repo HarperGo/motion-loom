@@ -178,9 +178,9 @@ class Visualizer {
   async save() {
     // Export an opaque artwork only: camera imagery is never composited.
     const blob = await new Promise(resolve => this.canvas.toBlob(resolve, 'image/png'));
-    if (!blob) throw new Error('图片生成失败，请重试。');
+    if (!blob) throw new Error('Could not generate the image. Please try again.');
     const url = URL.createObjectURL(blob), link = document.createElement('a');
-    link.href = url; link.download = `bodymovement-${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+    link.href = url; link.download = `motion-loom-${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
