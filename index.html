@@ -1,58 +1,58 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10100e">
-  <meta name="description" content="BodyMovement：以身体为笔，将舞蹈动作转化为唐卡矿物色与曼陀罗光绘。打开即看演示，也可使用摄像头实时创作。">
-  <title>BodyMovement · 以身体为笔</title>
+  <meta name="description" content="Motion Loom weaves your movement into Thangka-inspired light paintings. Explore a camera-free demo or create with your own gestures.">
+  <title>Motion Loom · Weave movement into light</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.0.0-final">
-  <script defer src="tibetan-config.js?v=1.0.0-final"></script>
-  <script defer src="visualizer.js?v=1.0.0-final"></script>
-  <script defer src="demo.js?v=1.0.0-final"></script>
-  <script defer src="main.js?v=1.0.0-final"></script>
+  <link rel="stylesheet" href="style.css?v=1.1.0-release">
+  <script defer src="tibetan-config.js?v=1.1.0-release"></script>
+  <script defer src="visualizer.js?v=1.1.0-release"></script>
+  <script defer src="demo.js?v=1.1.0-release"></script>
+  <script defer src="main.js?v=1.1.0-release"></script>
 </head>
 <body>
   <video id="video" muted autoplay playsinline aria-hidden="true"></video>
-  <canvas id="canvas" aria-label="舞蹈动作生成的曼陀罗光绘"></canvas>
+  <canvas id="canvas" aria-label="Mandala light painting generated from movement"></canvas>
   <main id="start-screen">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="BodyMovement 首页"><span class="brand-mark" aria-hidden="true">✳</span> BodyMovement<span class="version">01 / 藏族舞</span></a>
-      <span class="header-note">身体动作 × 生成艺术</span>
+      <a class="brand" href="./" aria-label="Motion Loom home"><span class="brand-mark" aria-hidden="true">✳</span> Motion Loom<span class="version">01 / Tibetan dance</span></a>
+      <span class="header-note">MOVEMENT × GENERATIVE ART</span>
     </header>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> AN EXPERIMENT IN MOVEMENT</p>
-        <h1 id="hero-title">让身体，<br>留下<span class="gold-word">光。</span></h1>
-        <p class="intro">以身体为笔，以时间为纸。<br>将每一次舒展，画成独一无二的曼陀罗。</p>
+        <h1 id="hero-title">Move.<br>Leave <span class="gold-word">light.</span></h1>
+        <p class="intro">Your body is the brush.<br>Turn each gesture into a one-of-a-kind mandala.</p>
         <div class="actions">
-          <button class="primary" id="start-btn">用摄像头创作 <span aria-hidden="true">↗</span></button>
-          <button class="secondary" id="demo-btn">先看演示 <span aria-hidden="true">→</span></button>
+          <button class="primary" id="start-btn">Create with camera <span aria-hidden="true">↗</span></button>
+          <button class="secondary" id="demo-btn">Explore the demo <span aria-hidden="true">→</span></button>
         </div>
-        <p class="privacy">摄像头画面仅在本机处理 · 不录音 · 不上传</p>
+        <p class="privacy">Processed on your device. No audio. No video uploads.</p>
         <p id="status-msg" class="status" role="status" aria-live="polite" hidden></p>
-        <button id="cancel-btn" class="text-button" hidden>取消加载</button>
+        <button id="cancel-btn" class="text-button" hidden>Cancel loading</button>
       </div>
       <div class="art-window" aria-hidden="true">
         <div class="art-ring"></div>
-        <span class="art-corner corner-top">藏族舞 / 光绘研究</span>
-        <span class="art-corner corner-bottom">六向对称 · 唐卡矿物色</span>
-        <div class="art-label"><i></i> 程序轨迹预览</div>
+        <span class="art-corner corner-top">TIBETAN DANCE / A LIGHT STUDY</span>
+        <span class="art-corner corner-bottom">THANGKA PALETTE · SIXFOLD</span>
+        <div class="art-label"><i></i> Generated motion</div>
       </div>
     </section>
-    <section class="notes" aria-label="创作方法">
-      <div class="note"><span class="note-number">01</span><div><h2>动作成为笔触</h2><p>慢时流金，快时朱砂。让身体决定线条的颜色与重量。</p></div></div>
-      <div class="note"><span class="note-number">02</span><div><h2>秩序生于舞动</h2><p>双手与头部的轨迹，围绕中心展开六向对称。</p></div></div>
-      <div class="note"><span class="note-number">03</span><div><h2>留住这一刻</h2><p>暂停、清空，或将此刻的画面保存为一幅 PNG。</p></div></div>
+    <section class="notes" aria-label="How it works">
+      <div class="note"><span class="note-number">01</span><div><h2>Movement becomes a brushstroke</h2><p>Slow gestures glow gold; faster ones turn vermilion. Your movement sets the color and weight.</p></div></div>
+      <div class="note"><span class="note-number">02</span><div><h2>Patterns emerge as you move</h2><p>Trails from your hands and head unfold into sixfold symmetry around a shared center.</p></div></div>
+      <div class="note"><span class="note-number">03</span><div><h2>Keep a moment of motion</h2><p>Pause, start fresh, or save the current composition as a PNG artwork.</p></div></div>
     </section>
-    <footer class="site-footer"><span>用动作创作，无需学会绘画。</span><span>BODYMOVEMENT / 2026</span></footer>
+    <footer class="site-footer"><span>Make art with movement. No drawing skills needed.</span><span>MOTION LOOM / 2026</span></footer>
   </main>
-  <section id="studio" aria-label="光绘创作空间" hidden>
-    <header class="studio-header"><div><span class="eyebrow">BODYMOVEMENT</span><h2>藏族舞 · 光绘</h2></div><button id="stop-btn" class="secondary">结束创作 <span aria-hidden="true">↗</span></button></header>
-    <aside class="studio-info"><span id="mode-label" class="mode-label">演示 · 程序生成轨迹</span><p id="tracking-status" role="status" aria-live="polite">等待动作</p><div class="metrics"><div><span>运动速度</span><strong id="info-speed">—</strong></div><div><span>膝部节律</span><strong id="info-tremor">—</strong></div></div></aside>
-    <div class="studio-bottom"><p id="studio-hint">舒展双臂，试着画一个圆。</p><div id="controls"><button id="pause-btn" class="secondary" aria-pressed="false">暂停</button><button id="clear-btn" class="secondary">清空画面</button><button id="save-btn" class="primary">保存画作 <span aria-hidden="true">↓</span></button></div><p id="toast" role="status" aria-live="polite"></p></div>
+  <section id="studio" aria-label="Light painting studio" hidden>
+    <header class="studio-header"><div><span class="eyebrow">MOTION LOOM</span><h2>Tibetan-inspired light painting</h2></div><button id="stop-btn" class="secondary">End session <span aria-hidden="true">↗</span></button></header>
+    <aside class="studio-info"><span id="mode-label" class="mode-label">Demo · Generated motion</span><p id="tracking-status" role="status" aria-live="polite">Waiting for movement</p><div class="metrics"><div><span>Movement speed</span><strong id="info-speed">—</strong></div><div><span>Knee rhythm</span><strong id="info-tremor">—</strong></div></div></aside>
+    <div class="studio-bottom"><p id="studio-hint">Reach out and trace a circle.</p><div id="controls"><button id="pause-btn" class="secondary" aria-pressed="false">Pause</button><button id="clear-btn" class="secondary">Clear canvas</button><button id="save-btn" class="primary">Save artwork <span aria-hidden="true">↓</span></button></div><p id="toast" role="status" aria-live="polite"></p></div>
   </section>
-  <noscript>请启用 JavaScript 后使用 BodyMovement。</noscript>
+  <noscript>Please enable JavaScript to use Motion Loom.</noscript>
 </body>
 </html>
