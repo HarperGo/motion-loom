@@ -1,6 +1,6 @@
 # Publishing BodyMovement
 
-The local project is release-ready; a remote repository and public URL require access to the owner's GitHub account.
+The original project is published at https://github.com/HarperGo/BodyMovement with a live demo at https://harpergo.github.io/BodyMovement/. The steps below also apply to publishing your own copy.
 
 ## Upload with the browser
 
