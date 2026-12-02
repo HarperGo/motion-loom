@@ -1,4 +1,4 @@
-# Validation — 2026-12-02
+# Validation — Motion Loom 1.1 — 2026-12-02
 
 ## Automated
 
@@ -14,12 +14,18 @@
 - Actual PNG downloaded from the demo; interface and camera image are excluded.
 - No console errors observed during the demo checks.
 
+## English release
+
+- The README and all website labels, status messages, errors, accessibility text, and metadata are in English.
+- Homepage and studio branding, package metadata, artwork download prefix, and project links use Motion Loom / `motion-loom`.
+- Desktop and 390 × 844 mobile layouts were rechecked after translation; no horizontal overflow was observed.
+
 ## Published deployment
 
-- Repository: https://github.com/HarperGo/BodyMovement
-- Live site: https://harpergo.github.io/BodyMovement/
-- GitHub Actions Check succeeded: https://github.com/HarperGo/BodyMovement/actions/runs/46827019069
-- Initial Pages build and deployment succeeded: https://github.com/HarperGo/BodyMovement/actions/runs/46827429493
+- Repository: https://github.com/HarperGo/motion-loom
+- Live site: https://harpergo.github.io/motion-loom/
+- GitHub Actions Check succeeded: https://github.com/HarperGo/motion-loom/actions/runs/46827019069
+- Initial Pages build and deployment succeeded: https://github.com/HarperGo/motion-loom/actions/runs/46827429493
 - Opened the deployed HTTPS site and verified the homepage, demo entry and pause behavior; no console errors observed.
 
 ## Not yet verified

@@ -1,10 +1,10 @@
-# Publishing BodyMovement
+# Publishing Motion Loom
 
-The original project is published at https://github.com/HarperGo/BodyMovement with a live demo at https://harpergo.github.io/BodyMovement/. The steps below also apply to publishing your own copy.
+The original project is published at https://github.com/HarperGo/motion-loom with a live demo at https://harpergo.github.io/motion-loom/. The steps below also apply to publishing your own copy.
 
 ## Upload with the browser
 
-1. Sign in to your GitHub account and create a public repository named `BodyMovement` (or another available name).
+1. Sign in to your GitHub account and create a public repository named `motion-loom` (or another available name).
 2. Upload this project's files, including `docs/` and `.github/workflows/check.yml`. Do not upload the separate personal résumé materials, local backups, or `.git/`.
 3. Commit to `main`.
 4. Open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
@@ -19,7 +19,7 @@ The project has a local `main` branch initialized. Before the first commit, conf
 git config user.name "YOUR_NAME"
 git config user.email "YOUR_GITHUB_COMMIT_EMAIL"
 git add .
-git commit -m "Release BodyMovement 1.0"
+git commit -m "Release Motion Loom 1.0"
 ```
 
 Create the remote repository in your account, copy its actual Git URL, then:
