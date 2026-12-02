@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-02
+
+- Renamed the project to Motion Loom and the repository to `motion-loom`.
+- Rewrote the README and all website copy in English, including camera errors and studio status messages.
+- Updated package metadata, download filenames, deployment links and screenshots to match the new identity.
+
 ## 1.0.0 — 2026-12-02
 
 - Added a responsive homepage, live procedural preview and camera-free demo.
