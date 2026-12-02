@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10100e">
+  <meta name="description" content="BodyMovement：以身体为笔，将舞蹈动作转化为唐卡矿物色与曼陀罗光绘。打开即看演示，也可使用摄像头实时创作。">
+  <title>BodyMovement · 以身体为笔</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1.0.0-final">
+  <script defer src="tibetan-config.js?v=1.0.0-final"></script>
+  <script defer src="visualizer.js?v=1.0.0-final"></script>
+  <script defer src="demo.js?v=1.0.0-final"></script>
+  <script defer src="main.js?v=1.0.0-final"></script>
+</head>
+<body>
+  <video id="video" muted autoplay playsinline aria-hidden="true"></video>
+  <canvas id="canvas" aria-label="舞蹈动作生成的曼陀罗光绘"></canvas>
+  <main id="start-screen">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="BodyMovement 首页"><span class="brand-mark" aria-hidden="true">✳</span> BodyMovement<span class="version">01 / 藏族舞</span></a>
+      <span class="header-note">身体动作 × 生成艺术</span>
+    </header>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> AN EXPERIMENT IN MOVEMENT</p>
+        <h1 id="hero-title">让身体，<br>留下<span class="gold-word">光。</span></h1>
+        <p class="intro">以身体为笔，以时间为纸。<br>将每一次舒展，画成独一无二的曼陀罗。</p>
+        <div class="actions">
+          <button class="primary" id="start-btn">用摄像头创作 <span aria-hidden="true">↗</span></button>
+          <button class="secondary" id="demo-btn">先看演示 <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="privacy">摄像头画面仅在本机处理 · 不录音 · 不上传</p>
+        <p id="status-msg" class="status" role="status" aria-live="polite" hidden></p>
+        <button id="cancel-btn" class="text-button" hidden>取消加载</button>
+      </div>
+      <div class="art-window" aria-hidden="true">
+        <div class="art-ring"></div>
+        <span class="art-corner corner-top">藏族舞 / 光绘研究</span>
+        <span class="art-corner corner-bottom">六向对称 · 唐卡矿物色</span>
+        <div class="art-label"><i></i> 程序轨迹预览</div>
+      </div>
+    </section>
+    <section class="notes" aria-label="创作方法">
+      <div class="note"><span class="note-number">01</span><div><h2>动作成为笔触</h2><p>慢时流金，快时朱砂。让身体决定线条的颜色与重量。</p></div></div>
+      <div class="note"><span class="note-number">02</span><div><h2>秩序生于舞动</h2><p>双手与头部的轨迹，围绕中心展开六向对称。</p></div></div>
+      <div class="note"><span class="note-number">03</span><div><h2>留住这一刻</h2><p>暂停、清空，或将此刻的画面保存为一幅 PNG。</p></div></div>
+    </section>
+    <footer class="site-footer"><span>用动作创作，无需学会绘画。</span><span>BODYMOVEMENT / 2026</span></footer>
+  </main>
+  <section id="studio" aria-label="光绘创作空间" hidden>
+    <header class="studio-header"><div><span class="eyebrow">BODYMOVEMENT</span><h2>藏族舞 · 光绘</h2></div><button id="stop-btn" class="secondary">结束创作 <span aria-hidden="true">↗</span></button></header>
+    <aside class="studio-info"><span id="mode-label" class="mode-label">演示 · 程序生成轨迹</span><p id="tracking-status" role="status" aria-live="polite">等待动作</p><div class="metrics"><div><span>运动速度</span><strong id="info-speed">—</strong></div><div><span>膝部节律</span><strong id="info-tremor">—</strong></div></div></aside>
+    <div class="studio-bottom"><p id="studio-hint">舒展双臂，试着画一个圆。</p><div id="controls"><button id="pause-btn" class="secondary" aria-pressed="false">暂停</button><button id="clear-btn" class="secondary">清空画面</button><button id="save-btn" class="primary">保存画作 <span aria-hidden="true">↓</span></button></div><p id="toast" role="status" aria-live="polite"></p></div>
+  </section>
+  <noscript>请启用 JavaScript 后使用 BodyMovement。</noscript>
+</body>
+</html>
